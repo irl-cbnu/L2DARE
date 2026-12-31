@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L2DARE: Learning to Dare in Hierarchical Map-Free Quadruped Navigation Across Obstacles</title>
+<meta name="description" content="L2DARE lets a legged robot that follows a reference path take shortcuts across obstacles on its own. It finds where a crossing would shorten the path, judges from a standstill whether it will succeed, and crosses or refuses.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="L2DARE: Learning to Dare in Hierarchical Map-Free Quadruped Navigation Across Obstacles">
+<meta property="og:description" content="A map-free hierarchical framework with which a quadruped decides where a crossing pays off and whether it will succeed.">
+<!-- The two picture addresses below are full addresses of the published page. -->
+<meta property="og:image" content="https://irl-cbnu.github.io/L2DARE/static/images/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://irl-cbnu.github.io/L2DARE/static/images/social.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1420'/%3E%3Ctext x='32' y='43' font-family='Arial,Helvetica,sans-serif' font-size='30' font-weight='800' text-anchor='middle' fill='%23ffffff'%3EL%3Ctspan fill='%2338b6f8'%3E2%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="static/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+
+<nav class="topnav" aria-label="Sections">
+  <div class="wrap">
+    <a class="brand" href="#top"><b>L2</b>DARE</a>
+    <div class="links">
+      <a href="#abstract">Abstract</a>
+      <a href="#video">Video</a>
+      <a href="#framework">Framework</a>
+      <a href="#simulation">Simulation</a>
+      <a href="#real">Real robot</a>
+      <a href="#citation">Citation</a>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+
+<!-- ================================================================ title -->
+<header class="wrap hero">
+  <h1><span class="logo"><b>L2</b>DARE</span>Learning to Dare in Hierarchical Map-Free Quadruped Navigation Across Obstacles</h1>
+
+  <!-- The paper is under double-anonymous review, so no names stand here.
+       After acceptance, replace the two lines below by the block in README.md ("Tên tác giả"). -->
+  <p class="authors">Anonymous Authors</p>
+  <p class="venue">Paper under double-anonymous review</p>
+
+  <p class="buttons">
+    <a class="btn" href="static/pdf/L2DARE_paper.pdf" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M14 2v5h5M8 13h8M8 17h6"/></svg>Paper</a>
+    <a class="btn" href="static/pdf/L2DARE_supplement.pdf" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M14 2v5h5M12 11v6M9 14h6"/></svg>Supplement</a>
+    <a class="btn" href="#video">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>Video</a>
+    <!-- Code: put the address of the repository into href and delete class "soon" and the small note. -->
+    <a class="btn soon" href="#" aria-disabled="true" tabindex="-1">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg>Code <small>coming soon</small></a>
+  </p>
+
+  <video class="frame" data-loop muted playsinline loop autoplay preload="metadata" poster="static/videos/hero.jpg"
+         aria-label="The robot runs across a gap, climbs a step and crawls under a bar in simulation, then crawls under a board and climbs a platform on the real robot.">
+    <source src="static/videos/hero.mp4" type="video/mp4">
+  </video>
+
+  <p class="tagline">We present L2DARE, a map-free hierarchical framework with which a legged robot that follows a reference path takes shortcuts across obstacles on its own. It finds where a crossing would shorten the path, judges from a standstill whether it will succeed, and then crosses or refuses.</p>
+</header>
+
+<!-- ================================================================ abstract -->
+<section class="wrap" id="abstract">
+  <h2 class="center">Abstract</h2>
+  <p class="abstract">Legged robots can negotiate complex terrain. Yet current navigation methods steer them around obstacles, forgoing shorter routes, or let them commit to every obstacle, assuming each can be crossed. To exploit this ability, a robot must decide where a crossing pays off and whether it will succeed. We propose L2DARE (learning to dare), a map-free hierarchical framework that builds on a pre-trained agile locomotion policy and focuses learning on these two decisions. As its core, we propose a two-stage decision process. The first stage finds on the fly where a crossing would shorten a reference path. The second, look-then-commit, lets the robot judge from a standstill whether it will succeed, with networks trained on its own crossings. We derive a time-based criterion for how selective each stage must be. In 216 unseen simulated mazes, only L2DARE arrives earlier than path following, by 16&nbsp;% in missions with a crossing. It still reaches the goal in 97.6&nbsp;% of missions, whereas two baselines lose a quarter to two fifths of theirs. The criterion correctly predicts which of five configurations save time. On a real Unitree Go2, crossing a low passage or a platform more than halved the mission time.</p>
+</section>
+
+<!-- ================================================================ video -->
+<section class="wrap" id="video">
+  <h2>Video</h2>
+  <p>Three minutes on the problem, the three parts of the framework, the results in simulation and the experiments on the real robot.</p>
+  <video class="frame" controls playsinline preload="metadata" poster="static/videos/L2DARE_video.jpg">
+    <source src="static/videos/L2DARE_video.mp4" type="video/mp4">
+  </video>
+</section>
+
+<!-- ================================================================ overview -->
+<section class="wrap" id="overview">
+  <h2>Overview</h2>
+  <p>A legged robot usually follows a path planned or recorded in advance. Such a reference path is safe because it avoids every obstacle, but it can be far longer than necessary. Leaving it entails risk. Whether an obstacle can be crossed becomes apparent only in front of it, a refused shortcut costs time, and a failed crossing ends the mission. L2DARE therefore decides where a crossing is worth a closer look while the robot walks, and whether to dare it at the obstacle.</p>
+  <figure>
+    <a href="static/images/teaser.jpg" target="_blank" rel="noopener"><img class="frame" src="static/images/teaser.jpg" width="2400" height="1123" loading="lazy"
+       alt="A maze with the reference path, the stretch that a crossing skips and the robot's line, next to pictures of the robot seeing, judging, crossing a gap, a step and a bar, and staying on the path."></a>
+    <figcaption>L2DARE in recorded simulated missions. <b>(A)</b>&nbsp;Given only a reference path (blue), the robot finds a place where crossing an obstacle skips a long stretch of it (orange). <b>(B)</b>&nbsp;On the way, it sorts what its depth camera sees into floor, missing floor and objects. <b>(C)</b>&nbsp;At the obstacle, it stands still and estimates its own chance of getting across. <b>(D)</b>&nbsp;If the chance is high, it runs across a gap, climbs a step or crawls under a bar. <b>(E)</b>&nbsp;If not, it refuses and stays on the reference path.</figcaption>
+  </figure>
+</section>
+
+<!-- ================================================================ framework -->
+<section class="wrap" id="framework">
+  <h2>Framework</h2>
+  <p>L2DARE is a two-level hierarchy. The low level is a frozen locomotion policy, the world-model-based policy <a href="https://wmp-loco.github.io/" target="_blank" rel="noopener">WMP</a> retrained for the Go2, which provides the skills to walk and to cross. Above it, three learned parts follow the reference path, discover shortcuts and decide whether to cross. The robot needs the path, its pose and a depth camera, but no map.</p>
+  <figure>
+    <a href="static/images/fig_pipeline.png" target="_blank" rel="noopener"><img class="frame pad" src="static/images/fig_pipeline.png" width="2200" height="1088" loading="lazy"
+       alt="Block diagram of L2DARE: reference path, depth, proprioception and pose feed part A (path following with egocentric memory), part B (map-free shortcut discovery) and part C (look-then-commit traversal) above a supervisor and the locomotion policy."></a>
+    <figcaption>Overview of L2DARE. Above a frozen locomotion policy, part&nbsp;<b>A</b> keeps the robot on the reference path while depth images fill a floor memory. Part&nbsp;<b>B</b> selects places worth a look. Part&nbsp;<b>C</b> judges from a standstill whether the robot will get across, and crosses or refuses.</figcaption>
+  </figure>
+
+  <div class="parts">
+    <div class="part">
+      <h3><span class="letter">A</span>Path following with egocentric memory</h3>
+      <p>Part A provides the option that is always safe. It keeps the robot on the reference path, and on the way it stores what the depth camera sees in an egocentric floor memory as floor, missing floor and objects.</p>
+    </div>
+    <div class="part">
+      <h3><span class="letter">B</span>Map-free shortcut discovery</h3>
+      <p>Part B selects on the fly which places are worth a look. Where going straight ahead leads back to a later part of the path, a crossing would cut a loop out of it. A crossability network then checks in the floor memory what stands there.</p>
+    </div>
+    <div class="part">
+      <h3><span class="letter">C</span>Look-then-commit traversal</h3>
+      <p>Part C takes the look. The robot walks up to the obstacle, stands still with a cleared memory and estimates its chance of success with networks trained on its own crossings. It commits only if the estimate is high, and otherwise rejoins the path.</p>
+    </div>
+  </div>
+
+  <div class="grid">
+    <figure class="clip">
+      <p class="label">Part A: path following</p>
+      <video data-loop muted playsinline loop preload="none" poster="static/videos/part_a.jpg"><source src="static/videos/part_a.mp4" type="video/mp4"></video>
+    </figure>
+    <figure class="clip">
+      <p class="label">Part B: shortcut discovery</p>
+      <video data-loop muted playsinline loop preload="none" poster="static/videos/part_b.jpg"><source src="static/videos/part_b.mp4" type="video/mp4"></video>
+    </figure>
+  </div>
+
+  <h3 id="criterion">Criterion for leaving the reference path</h3>
+  <p>Both decisions follow from one design principle. Compared with staying on the path, a look ends in one of three ways. After a refusal, the robot has lost a time <i>T</i><sub>−</sub>. After a successful crossing, it has saved a time <i>T</i><sub>+</sub>. A failed crossing loses the mission, priced at the time <i>T</i><sub>0</sub> of a whole mission on the path. With the hit rate <i>η</i>, the fraction of looks that end in a crossing, and the failure rate <i>φ</i>, the fraction of crossings that fail, leaving the path pays off if and only if</p>
+  <p class="eq"><span><i>φ</i> &lt; <i>φ</i><sup>★</sup>(<i>η</i>) =</span>
+    <span class="frac"><span><i>T</i><sub>+</sub> − (1 − <i>η</i>) / <i>η</i> · <i>T</i><sub>−</sub></span><span><i>T</i><sub>+</sub> + <i>T</i><sub>0</sub></span></span></p>
+  <p>The crossings have to pay for the looks in vain, so the more looks are in vain, the fewer failures the robot can afford. L2DARE therefore decides where to look while the robot walks, when an error costs seconds, and whether to cross at the obstacle, where an error costs the mission.</p>
+</section>
+
+<!-- ================================================================ simulation -->
+<section class="wrap" id="simulation">
+  <h2>Simulation Results</h2>
+
+  <h3>Look-then-commit at the obstacle</h3>
+  <p>The robot stands still, looks and commits only if its own estimate of success is high. The same rule holds at every kind of obstacle. Click a clip to enlarge it.</p>
+  <div class="grid">
+    <figure class="clip">
+      <p class="label">Gap (0.4&nbsp;m)</p>
+      <video data-loop muted playsinline loop preload="none" poster="static/videos/sim_gap.jpg"><source src="static/videos/sim_gap.mp4" type="video/mp4"></video>
+    </figure>
+    <figure class="clip">
+      <p class="label">Step (0.25&nbsp;m)</p>
+      <video data-loop muted playsinline loop preload="none" poster="static/videos/sim_step.jpg"><source src="static/videos/sim_step.mp4" type="video/mp4"></video>
+    </figure>
+    <figure class="clip">
+      <p class="label">Bar (0.29&nbsp;m of clearance)</p>
+      <video data-loop muted playsinline loop preload="none" poster="static/videos/sim_bar.jpg"><source src="static/videos/sim_bar.mp4" type="video/mp4"></video>
+    </figure>
+    <figure class="clip">
+      <p class="label">Refusal (1.1&nbsp;m gap)</p>
+      <video data-loop muted playsinline loop preload="none" poster="static/videos/sim_refuse.jpg"><source src="static/videos/sim_refuse.mp4" type="video/mp4"></video>
+    </figure>
+  </div>
+
+  <h3>One mission with path following and with L2DARE</h3>
+  <p>Both robots start in the same maze with the same goal and the same reference path. L2DARE leaves the path once, crosses and arrives earlier.</p>
+  <figure class="clip wide">
+    <video data-loop muted playsinline loop preload="none" poster="static/videos/sim_race.jpg"><source src="static/videos/sim_race.mp4" type="video/mp4"></video>
+  </figure>
+
+  <h3>Comparison with baselines</h3>
+  <p>All methods run the same 422 test episodes in 216 unseen mazes, with every setting fixed beforehand on other mazes. L2DARE is the only method that is faster than path following, and this gain costs little reliability. The saving stems from the crossings, whereas watching for shortcuts costs no time. In the episodes with a crossing, the speed-up is 1.156.</p>
+  <div class="stats">
+    <div class="stat good"><b>1.026</b><span>speed-up over path following</span><small>the only method above 1, with every failed mission counted as lost</small></div>
+    <div class="stat"><b>97.6&nbsp;%</b><span>of the missions reach the goal</span><small>path following 99.3&nbsp;%, Extreme Parkour 75.6&nbsp;%, iPlanner 60.2&nbsp;%</small></div>
+    <div class="stat good"><b>9.9&nbsp;s</b><span>earlier in missions with a crossing</span><small>16&nbsp;% of the mission time, against path following on the same missions</small></div>
+  </div>
+
+  <div class="tablewrap">
+    <table>
+      <caption>Mission-level comparison of all methods on the same 422 test episodes in 216 unseen mazes.</caption>
+      <thead>
+        <tr><th rowspan="2" class="l">Method</th><th rowspan="2">Reached (%)&nbsp;↑</th><th rowspan="2">Fall (%)&nbsp;↓</th><th rowspan="2">Stuck (%)&nbsp;↓</th><th rowspan="2">Speed-up&nbsp;↑</th><th rowspan="2">Time saved (s)&nbsp;↑</th><th colspan="3" class="group">Episodes with a crossing</th></tr>
+        <tr><th>reached</th><th>speed-up&nbsp;↑</th><th>time saved (s)&nbsp;↑</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="l">Path following</td><td>99.3</td><td>0.2</td><td>0.5</td><td>1</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+        <tr><td class="l">iPlanner</td><td>60.2</td><td>27.0</td><td>12.8</td><td>0.601</td><td>−0.5</td><td>–</td><td>–</td><td>–</td></tr>
+        <tr><td class="l">Extreme Parkour</td><td>75.6</td><td>21.6</td><td>2.8</td><td>0.766</td><td>−0.3</td><td>70 of 170</td><td>0.442</td><td>+0.6</td></tr>
+        <tr class="ours"><td class="l">L2DARE (ours)</td><td>97.6</td><td>1.4</td><td>0.9</td><td>1.026</td><td>+1.8</td><td class="plain">106 of 113</td><td>1.156</td><td>+9.9</td></tr>
+      </tbody>
+    </table>
+    <p class="tablenote">The speed-up scores a failed episode as zero, and path following scores 1 by definition. Time saved is taken against path following, on the episodes that both reached. The last three columns apply the same measures to the episodes in which the method crossed at least once. Bold marks the best of the methods that may leave the reference path. The paper gives 95&nbsp;% bootstrap intervals.</p>
+  </div>
+
+  <h3>Recorded missions</h3>
+  <figure>
+    <a href="static/images/fig_sim_story.png" target="_blank" rel="noopener"><img class="frame pad" src="static/images/fig_sim_story.png" width="2400" height="850" loading="lazy"
+       alt="Four recorded simulated missions, each with a map and three pictures: the robot runs across a gap, crawls under a bar, climbs a step, and refuses a gap that is too wide."></a>
+    <figcaption>Four recorded missions. In (a) to (c), the robot judges at the look pose, crosses and reaches the goal earlier than path following. In (d), it refuses a 1.1&nbsp;m gap and reaches the goal on the reference path.</figcaption>
+  </figure>
+</section>
+
+<!-- ================================================================ real robot -->
+<section class="wrap" id="real">
+  <h2>Real-Robot Experiments</h2>
+  <p>To verify the crossing skill and the time balance of a look, a Unitree Go2 with a depth camera ran the networks trained in simulation, at a speed limited to 0.5&nbsp;m/s. The reference paths led around a <em>low passage</em> (a board with 0.3&nbsp;m of clearance) and a <em>platform</em> (0.3&nbsp;m high). All seven crossings were completed, five crawls and two climbs.</p>
+
+  <div class="stats">
+    <div class="stat good"><b>7 of 7</b><span>crossings completed</span><small>five crawls under the board and two climbs over the platform</small></div>
+    <div class="stat good"><b>26.1&nbsp;s</b><span>saved at the low passage</span><small>66&nbsp;% of the mission on the reference path</small></div>
+    <div class="stat good"><b>17.7&nbsp;s</b><span>saved at the platform</span><small>54&nbsp;% of the mission on the reference path</small></div>
+  </div>
+
+  <h3>Low passage</h3>
+  <p>Path following and the run with the crossing start at the same place and share one clock. The second clip shows the crossing run with the robot's own log of the same moment (map, depth image and stage of the run).</p>
+  <div class="grid">
+    <figure class="clip">
+      <p class="label">Side by side</p>
+      <video data-loop muted playsinline loop preload="none" poster="static/videos/real_passage.jpg"><source src="static/videos/real_passage.mp4" type="video/mp4"></video>
+    </figure>
+    <figure class="clip">
+      <p class="label">Crawl (0.3&nbsp;m of clearance)</p>
+      <video data-loop muted playsinline loop preload="none" poster="static/videos/real_crawl.jpg"><source src="static/videos/real_crawl.mp4" type="video/mp4"></video>
+    </figure>
+  </div>
+
+  <h3>Platform</h3>
+  <div class="grid">
+    <figure class="clip">
+      <p class="label">Side by side</p>
+      <video data-loop muted playsinline loop preload="none" poster="static/videos/real_platform.jpg"><source src="static/videos/real_platform.mp4" type="video/mp4"></video>
+    </figure>
+    <figure class="clip">
+      <p class="label">Climb (0.3&nbsp;m)</p>
+      <video data-loop muted playsinline loop preload="none" poster="static/videos/real_climb.jpg"><source src="static/videos/real_climb.mp4" type="video/mp4"></video>
+    </figure>
+  </div>
+
+  <h3>Refusals</h3>
+  <p>For refusals, the board was lowered and the platform replaced by a 0.8&nbsp;m object. The robot stands still, looks and returns to the reference path.</p>
+  <div class="grid">
+    <figure class="clip">
+      <p class="label">Board lowered</p>
+      <video data-loop muted playsinline loop preload="none" poster="static/videos/real_crawl_refuse.jpg"><source src="static/videos/real_crawl_refuse.mp4" type="video/mp4"></video>
+    </figure>
+    <figure class="clip">
+      <p class="label">0.8&nbsp;m object</p>
+      <video data-loop muted playsinline loop preload="none" poster="static/videos/real_climb_refuse.jpg"><source src="static/videos/real_climb_refuse.mp4" type="video/mp4"></video>
+    </figure>
+  </div>
+
+  <h3>Mission times</h3>
+  <div class="tablewrap">
+    <table>
+      <caption>Times measured on the real robot at the two sites.</caption>
+      <thead>
+        <tr><th class="l">Site</th><th>Path following <i>T</i><sub>0</sub> (s)</th><th>With a crossing (s)</th><th>Time saved <i>T</i><sub>+</sub> (s)</th><th>With a refusal (s)</th><th>Time lost <i>T</i><sub>−</sub> (s)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="l">Low passage</td><td>39.5</td><td>13.0–13.7</td><td><b>26.1</b></td><td>50.3</td><td>10.8</td></tr>
+        <tr><td class="l">Platform</td><td>33.0</td><td>15.2–15.4</td><td><b>17.7</b></td><td>38.4</td><td>5.4</td></tr>
+      </tbody>
+    </table>
+    <p class="tablenote">A shortcut is worth more at these sites than in the simulated mazes, where a crossing saves about a quarter of the mission time. The criterion therefore asks less of the robot here.</p>
+  </div>
+
+  <figure>
+    <a href="static/images/fig_real_story.png" target="_blank" rel="noopener"><img class="frame pad" src="static/images/fig_real_story.png" width="2400" height="813" loading="lazy"
+       alt="For each of the two sites, a scanned map with the reference path and the runs, and six numbered photos of the robot from start to goal."></a>
+    <figcaption>One run with a crossing at each site, from start to goal. The maps show the reference path, path following, the run with the crossing and a run with a refusal.</figcaption>
+  </figure>
+
+  <h3 id="outdoor">Outdoor runs</h3>
+  <p>Beyond the two indoor sites of the paper, the robot also ran outdoors. At a flight of three steps, the reference path takes the ramp. The robot leaves it and climbs the steps, while an operator holds a safety strap. At a planter, it leaves the paved path at dusk and crosses the edge of the planter.</p>
+  <div class="grid">
+    <figure class="clip">
+      <p class="label">Steps</p>
+      <video data-loop muted playsinline loop preload="none" poster="static/videos/real_steps.jpg"><source src="static/videos/real_steps.mp4" type="video/mp4"></video>
+    </figure>
+    <figure class="clip">
+      <p class="label">Edge of a planter</p>
+      <video data-loop muted playsinline loop preload="none" poster="static/videos/real_planter.jpg"><source src="static/videos/real_planter.mp4" type="video/mp4"></video>
+    </figure>
+  </div>
+</section>
+
+<!-- ================================================================ citation -->
+<section class="wrap" id="citation">
+  <h2>Citation</h2>
+  <div class="bibtex">
+    <button type="button" id="copybib">Copy</button>
+<pre id="bib">@article{l2dare2026,
+  title  = {{L2DARE}: Learning to Dare in Hierarchical Map-Free
+            Quadruped Navigation Across Obstacles},
+  author = {Anonymous Authors},
+  note   = {Under review},
+  year   = {2026}
+}</pre>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <p>Simulation: the robot motion was recorded in Isaac Gym with the system evaluated in the paper and rendered offline. The estimates of success, the obstacle sizes and the times shown are those of the recorded runs. Real robot: phone videos, shown together with the robot's own log of the same moment. Faces and text are blurred.</p>
+  <p><a href="#top">Back to top</a></p>
+</footer>
+
+<dialog id="lightbox" aria-label="Enlarged clip">
+  <button type="button" class="close" aria-label="Close">×</button>
+  <video controls loop muted playsinline></video>
+</dialog>
+
+<script src="static/js/main.js"></script>
+</body>
+</html>
